@@ -1,0 +1,40 @@
+// Run each query separately in Log Analytics. Adjust time window for replay.
+
+// Recent activity
+AzureDiagnostics
+| where TimeGenerated > ago(24h)
+| where Category == "SQLSecurityAuditEvents"
+| project TimeGenerated, DatabasePrincipalName = database_principal_name_s, ClientIp = client_ip_s, Succeeded = succeeded_s, Statement = statement_s
+| order by TimeGenerated desc
+| take 50
+
+// Failed sign-in
+AzureDiagnostics
+| where TimeGenerated > ago(24h)
+| where Category == "SQLSecurityAuditEvents"
+| where succeeded_s =~ "false"
+| project TimeGenerated, ServerPrincipalName = server_principal_name_s, ClientIp = client_ip_s, ActionName = action_name_s
+| order by TimeGenerated desc
+
+// Permission changes
+AzureDiagnostics
+| where TimeGenerated > ago(24h)
+| where Category == "SQLSecurityAuditEvents"
+| where statement_s contains "audit_test_role" or statement_s contains "audit_test_user"
+| project TimeGenerated, DatabasePrincipalName = database_principal_name_s, ClientIp = client_ip_s, Statement = statement_s
+| order by TimeGenerated desc
+
+// Classified access
+AzureDiagnostics
+| where TimeGenerated > ago(24h)
+| where Category == "SQLSecurityAuditEvents"
+| where isnotempty(data_sensitivity_information_s)
+| project TimeGenerated, DatabasePrincipalName = database_principal_name_s, ObjectName = object_name_s, DataSensitivityInformation = data_sensitivity_information_s, Statement = statement_s
+| order by TimeGenerated desc
+
+// Optional refinement: isolate authentication failures
+AzureDiagnostics
+| where TimeGenerated > ago(24h)
+| where Category == "SQLSecurityAuditEvents"
+| where action_name_s =~ "DATABASE AUTHENTICATION FAILED"
+| project TimeGenerated, ActionName = action_name_s, Succeeded = succeeded_s
