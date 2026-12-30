@@ -10,6 +10,7 @@ Hands-on Azure SQL security labs covering identity management, least privilege, 
 | 03: Permissions and Roles | Least privilege, effective permissions, DENY versus inherited GRANT, access auditing | [Case study and SQL](labs/03-permissions-and-roles/README.md) |
 | 05: Stored Procedures and SQL Injection | Ownership chaining, injection testing, typed parameters, remediation | [Case study and SQL](labs/05-stored-procedures-sql-injection/README.md) |
 | 06: Row Level Security | Demonstrates row filtering, schema-bound functions, security policies | [Case study and SQL](labs/azure-sql-row-level-security/README.md) |
+| 07: Dynamic Data Masking and Classification | Granular UNMASK, query inference, sensitivity labels | [Case study, SQL, and evidence](labs/azure-sql-data-masking-classification/README.md) |
 
 
 Each lab is a separate historical database snapshot. Do not replay Lab 3 over the completed Lab 5 environment.
@@ -79,7 +80,7 @@ Implemented database-level row filtering so doctors can access only their own ap
 
 **Key finding:** Row-Level Security also filters the database owner. Disabling the policy exposed all appointments to a user with table-level SELECT permission, demonstrating why policy administration must be restricted.
 
-📁 [View Row-Level Security report](docs/lab6-row-level-security.pdf/)
+📁 [View Row-Level Security report](docs/lab6-row-level-security.pdf)
 
 ## Detailed case study
 📁 [View Permissions and Roles report](docs/lab3-security-case-study.pdf)
